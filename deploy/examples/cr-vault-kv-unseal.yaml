@@ -1,5 +1,5 @@
 # NOTE: for this example, please apply cr.yaml first, to have a "remote" Vault for unsealing.
-apiVersion: "vault.banzaicloud.com/v1alpha1"
+apiVersion: "vault.acceldata.io/v1alpha1"
 kind: "Vault"
 metadata:
   name: "vault-kv-unseal"

@@ -4,9 +4,9 @@ kind: CustomResourceDefinition
 metadata:
   annotations:
     controller-gen.kubebuilder.io/version: v0.21.0
-  name: vaults.vault.banzaicloud.com
+  name: vaults.vault.acceldata.io
 spec:
-  group: vault.banzaicloud.com
+  group: vault.acceldata.io
   names:
     kind: Vault
     listKind: VaultList

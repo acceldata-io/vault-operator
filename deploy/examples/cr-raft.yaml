@@ -1,4 +1,4 @@
-apiVersion: "vault.banzaicloud.com/v1alpha1"
+apiVersion: "vault.acceldata.io/v1alpha1"
 kind: "Vault"
 metadata:
   name: "vault"

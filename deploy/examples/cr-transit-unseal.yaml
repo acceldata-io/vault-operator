@@ -9,7 +9,7 @@ metadata:
 ---
 
 # This Vault CR describes the setup of the Central Vault instance
-apiVersion: "vault.banzaicloud.com/v1alpha1"
+apiVersion: "vault.acceldata.io/v1alpha1"
 kind: "Vault"
 metadata:
   name: central-vault
@@ -159,7 +159,7 @@ subjects:
 
 ---
 
-apiVersion: "vault.banzaicloud.com/v1alpha1"
+apiVersion: "vault.acceldata.io/v1alpha1"
 kind: "Vault"
 metadata:
   name: "tenant-vault"

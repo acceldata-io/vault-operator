@@ -7,7 +7,7 @@ metadata:
     helm.sh/chart: {{ include "vault-operator.chart" . }}
 rules:
 - apiGroups:
-  - vault.banzaicloud.com
+  - vault.acceldata.io
   resources:
   - "*"
   verbs:

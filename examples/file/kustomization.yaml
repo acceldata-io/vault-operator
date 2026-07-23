@@ -10,7 +10,7 @@ patches:
       - op: remove
         path: /spec/config/storage/inmem
     target:
-      group: vault.banzaicloud.com
+      group: vault.acceldata.io
       version: v1alpha1
       kind: Vault
       name: vault
