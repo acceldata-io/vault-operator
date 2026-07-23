@@ -1,0 +1,34 @@
+# rebrand.conf — the ONLY operator-specific file. Copy to the target repo as
+# `hack/rebrand.conf` (or repo-root `rebrand.conf`) and edit. The common scripts
+# (rebrand-core.sh / rebrand-test.sh) read this; they are never edited per-operator.
+#
+# Everything here is optional — rebrand-core.sh auto-detects when a value is
+# omitted. The minimum you usually need is either REBRAND_PAIRS or NEW_DOMAIN.
+
+# --- What to rebrand ----------------------------------------------------------
+# Explicit old=new group pairs. Bash array. One entry per API group you want to
+# move. This is the safest, most explicit form.
+REBRAND_PAIRS=(
+  "vault.banzaicloud.com=vault.acceldata.io"
+)
+
+# ...OR leave REBRAND_PAIRS empty and let the engine auto-detect every group from
+# the +groupName markers, synthesizing NEW as "<first-label-of-old>.<NEW_DOMAIN>":
+#   REBRAND_PAIRS=()
+#   NEW_DOMAIN="acceldata.io"          # vault.banzaicloud.com -> vault.acceldata.io
+# NEW_DOMAIN="acceldata.io"
+
+# --- Where the CRD manifests live (auto-detected when omitted) ----------------
+# The engine looks for <old-group>_*.yaml here and renames them to <new-group>_*.yaml.
+# Auto-detect order: config/crd/bases, deploy/crd/bases, config/crd, deploy/crd.
+# CRD_DIRS=("config/crd/bases")
+
+# --- Things you deliberately KEEP (informational; printed in the summary) -----
+# The engine only ever touches the API group token(s) above. Domains used for
+# OTHER purposes are NOT touched and should be listed here so the choice is
+# explicit and reviewable. Classic example for bank-vaults: the annotation
+# domain read by the mutating webhook must stay as-is for compatibility.
+KEEP=(
+  "vault.banzaicloud.io/*  (pod annotations read by the bank-vaults webhook)"
+  "github.com/bank-vaults/vault-operator  (Go module path — import churn, not CRD)"
+)
